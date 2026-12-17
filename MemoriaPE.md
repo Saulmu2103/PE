@@ -2,62 +2,56 @@
 
 ## **OBJETIVO**
 
- 
+El objetivo es diseñar y construir un dispositivo de monitorización ambiental para salas técnicas que alojen *racks* y servidores. El equipo mide temperatura, humedad y concentración equivalente de CO₂ (eCO₂), con el propósito de facilitar la supervisión ambiental y detectar condiciones que puedan afectar al funcionamiento y la vida útil de los equipos.
 
-El objetivo es diseñar y construir un dispositivo de monitorización ambiental para salas técnicas que alojen *racks* y servidores. El equipo medirá temperatura, humedad y CO₂, enviará los datos a *Sentilo* para su procesamiento y activará acciones preventivas (alertas, ventilación, corte de alimentación o señalización) para reducir el desgaste prematuro de componentes y detectar/actuar ante riesgos de incendio.
+La solución utiliza una placa ESP32-S3 y sensores ambientales. El diseño prevé enviar los datos a *Sentilo* para su centralización y procesamiento, y permitir la definición de acciones preventivas, como alertas, ventilación, corte de alimentación o señalización. La conexión de red de la placa sigue pendiente de resolución, por lo que todavía no se ha podido validar el envío de datos a Sentilo.
 
 ## **METODOLOGÍA**
 
-Este proyecto se dividirá en tres fases.
+El proyecto se ha organizado en tres fases. En la primera se han trabajado en paralelo el montaje del circuito, el desarrollo del firmware para el microprocesador y la configuración del software Sentilo. En la segunda fase se integran estas partes y se corrigen las incompatibilidades detectadas. En la tercera se comprueba el funcionamiento global mediante pruebas simuladas y se comparan las respuestas del sistema con las esperadas.
 
-La primera fase consta de tres tareas: el montaje del circuito, el desarrollo del firmware para el microprocesador y el desarrollo del software para Sentilo. Estas tres tareas podrán llevarse a cabo en paralelo, ya que son independientes entre sí.
+### **Desglose de tareas de la fase 1**
 
-La segunda fase consiste en integrar las diferentes partes desarrolladas durante la primera fase. En esta etapa se comprobará que el hardware, el firmware del microprocesador y el software de Sentilo funcionan correctamente de manera conjunta. En caso de detectar errores o incompatibilidades, se realizarán las correcciones o modificaciones necesarias para garantizar el correcto funcionamiento del sistema.
+**Tarea A: selección y montaje del hardware.** Se seleccionaron una placa ESP32-S3 y sensores para medir temperatura, humedad y eCO₂. El montaje conecta el sensor DHT22 (identificado en el código como AM2302) a un pin digital y los sensores AHT21 y ENS160 al bus I²C. En el firmware, el bus I²C se configura con SDA en el pin 8 y SCL en el pin 9; el DHT22 utiliza el pin 4. La dirección I²C configurada para el ENS160 es 0x53.
 
-En la tercera fase se verificará el funcionamiento global del proyecto mediante pruebas simuladas, con el objetivo de comprobar que las respuestas del sistema se corresponden con las esperadas.
+La placa y los sensores están montados. La tabla de seguimiento registra la tarea de montaje como completada.
 
+![Esquema de conexiones del prototipo](IMAGENES/img1.png)
 
+**Tarea B: desarrollo del firmware.** El firmware está desarrollado para ESP32-S3 con el framework Arduino y PlatformIO. Inicializa los sensores DHT22, AHT21 y ENS160, lee sus medidas y conserva el estado de disponibilidad de los sensores. El DHT22 se consulta cada dos segundos; el ciclo de lectura general se ejecuta aproximadamente cada segundo.
 
-**Desglose de tareas de la fase 1:**
+El programa organiza la lectura de sensores, el servidor web, la supervisión de Wi-Fi y la salida serie en tareas separadas. Protege los datos compartidos mediante un mutex. También incorpora una interfaz web servida desde la placa y un endpoint `/api/data` que devuelve las medidas en JSON. La página muestra valores y gráficos de la sesión del navegador, y consulta la API local cada segundo.
 
-**Tarea A:** Selección del hardware que mejor se adapte a los requisitos y al enfoque del proyecto. Diseño y esquematización de las conexiones de los diferentes periféricos con el microprocesador. Finalmente, montaje físico de los componentes y conexión de estos al microprocesador.
+La placa está configurada como cliente Wi-Fi y dispone de lógica para intentar reconectarse si pierde la conexión. Sin embargo, según el seguimiento del 17/12/2026, no consigue conectarse a la red. Por ello, aunque el firmware y la lectura local están desarrollados, aún no se ha verificado la transmisión de datos a Sentilo ni la integración completa a través de la red.
 
-- **INTRODUCIR EXPLICACION SOBRE PROCESADOR Y PERIFERICOS**
+**Tarea C: configuración de Sentilo.** Se ha accedido a Sentilo mediante Docker Desktop y se han creado un proveedor, componentes y sensores para el proyecto. Sentilo es una plataforma de código abierto orientada a IoT que permite gestionar datos de dispositivos y sensores mediante una interfaz web y una API REST.
 
-![REMOVE](IMAGENES/img1.png)
+La configuración de Sentilo está preparada, pero falta completar la prueba de extremo a extremo desde la ESP32-S3. El problema actual de conexión de la placa impide confirmar la recepción y el procesamiento de medidas en Sentilo.
 
+A continuación se muestran los recursos creados en Sentilo:
 
+![Proveedores configurados en Sentilo](IMAGENES/SentiloProviders.JPG)
 
-**Tarea B:** Desarrollo del firmware del microprocesador, incluyendo la instalación de las librerías necesarias para el funcionamiento de los periféricos y la compilación del código. Asimismo, se desarrollará e implementará la comunicación entre el microprocesador y el software *Sentilo*.
+![Componentes configurados en Sentilo](IMAGENES/SentiloComponents.JPG)
 
-- **INTRODUCIR EXPLICACIÓN SOBRE FIRMWARE**
-
-
-
-**Tarea C:** Desarrollo del software *Sentilo*, incluyendo la creación y configuración de los sensores y las alertas correspondientes. Definición de la estrategia de tratamiento de los datos recibidos, así como el desarrollo y la documentación de los cálculos necesarios para su correcto procesamiento.
-
-- **INTRODUCIR EXPLICACION SOBRE SENTILO**
-El software **Sentilo** es una plataforma **Open Source** orientada al entorno **IoT (Internet of Things)** que permite gestionar, centralizar y visualizar datos procedentes de dispositivos y sensores distribuidos. Ofrece acceso a los datos mediante una interfaz web (**Web Access**) y una API basada en servicios **RESTful**, facilitando la comunicación entre dispositivos y aplicaciones. También permite gestionar información de geolocalización de los sensores, lo que facilita su ubicación y el seguimiento de los datos recogidos. En este proyecto, Sentilo se utiliza como servidor central para recibir, almacenar y gestionar los datos enviados por una placa ESP32-S3 y sus sensores.
-
-A continuación, adjuntamos los proveedores, componentes y sensores que hemos creado en Sentilo y que utilizaremos durante el proyecto:
-
-![REMOVE](IMAGENES/SentiloProviders.JPG)
-
-![REMOVE](IMAGENES/SentiloComponents.JPG)
-
-![REMOVE](IMAGENES/SentiloSensors.JPG)
+![Sensores configurados en Sentilo](IMAGENES/SentiloSensors.JPG)
 
 ## **INTEGRACIÓN DE LAS TRES FASES**
 
-Incluir lo siguiente:
+El montaje, el firmware y la configuración de Sentilo se han completado como tareas independientes. La integración física y la lectura de los sensores forman parte del firmware. La verificación de la comunicación entre la placa y Sentilo permanece pendiente: la ESP32-S3 no logra conectarse a la red y el equipo está investigando la causa.
 
-![REMOVE](IMAGENES/img2.png)
+Cuando se resuelva la conexión, se deberá comprobar que la placa obtiene una dirección IP, que el sistema recibe las lecturas y que los datos llegan al proveedor y a los sensores correspondientes de Sentilo. Después se podrán realizar pruebas simuladas de los valores y comprobar las respuestas preventivas previstas.
 
-## **CONCLUSIONES**
+![Esquema de integración de las fases](IMAGENES/img2.png)
 
-Incluir conclusiones y posibles mejoras
+## **CONCLUSIONES Y POSIBLES MEJORAS**
+
+Se ha completado el montaje del prototipo, el desarrollo del firmware de lectura y visualización local, y la configuración inicial de Sentilo. El firmware contempla sensores redundantes para temperatura y humedad (DHT22 y AHT21), además de un ENS160 para la estimación de eCO₂.
+
+El resultado todavía no puede considerarse validado de extremo a extremo, porque la ESP32-S3 no se conecta a la red y no se ha confirmado el envío de medidas a Sentilo. La prioridad inmediata es diagnosticar y resolver esta conexión y repetir las pruebas de integración.
+
+Como mejoras posteriores se propone validar la precisión de las lecturas frente a instrumentos de referencia, configurar umbrales y alertas en Sentilo, documentar las pruebas de recuperación de Wi-Fi y añadir medidas de seguridad para las credenciales de red antes de distribuir el firmware.
 
 ## **PRESUPUESTO DEL DESARROLLO**
 
-Incluir costes del material usado para el prototipo
-
+El repositorio consultado no incluye precios ni justificantes de compra suficientes para calcular un presupuesto fiable. Para completarlo hay que registrar el coste de la placa ESP32-S3, los sensores DHT22/AM2302, AHT21 y ENS160, el cableado y los materiales auxiliares, indicando unidades, precio unitario y coste total.
