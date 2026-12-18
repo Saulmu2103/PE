@@ -36,6 +36,11 @@ A continuación se muestran los recursos creados en Sentilo:
 
 ![Sensores configurados en Sentilo](IMAGENES/SentiloSensors.JPG)
 
+Para poder gestionar y hacer peticiones de los datos mediante el software "Insomnia". La configuración básica para mandar peticiones es la siguiente:
+
+![Configuracion 1 de Insomnia](IMAGENES/insomniaSensor1.JPG) ![Configuracion 2 de Insomnia](IMAGENES/insomniaSensor2.JPG)
+
+
 ## **INTEGRACIÓN DE LAS TRES FASES**
 
 El montaje, el firmware y la configuración de Sentilo se han completado como tareas independientes. La integración física y la lectura de los sensores forman parte del firmware. La verificación de la comunicación entre la placa y Sentilo permanece pendiente: la ESP32-S3 no logra conectarse a la red y el equipo está investigando la causa.
