@@ -39,3 +39,9 @@ Hemos revisado además el montaje y la documentación del proyecto. El conjunto 
 Hoy hemos terminado el montaje del prototipo, la programación del firmware y la configuración de Sentilo. Sin embargo, la placa no consigue conectarse a la red, por lo que todavía no podemos verificar la comunicación completa ni el envío de datos al servidor.
 
 Estamos intentando localizar y solucionar el problema de conexión. El resto de las tareas está acabado y, una vez restablecida la conexión, podremos realizar la última comprobación integral del sistema.
+
+### **INFORME DEL DÍA 18/12/2026**
+
+Hoy hemos podido establecer la conexión con "Insomnia" (un cliente HTTP/API de escritorio para enviar peticiones REST, gestionar cabeceras de autenticación e inspeccionar respuestas). Configuración de la petición: Se creó una petición GET apuntando al servidor de plataforma en el puerto 8081 e incluyendo la cabecera IDENTITY_KEY con el token del proveedor PE_ESP32_S3.
+Ajuste de la ruta (URL): Inicialmente, la ruta con /last_data devolvió un error 400 Bad Request (Invalid path was requested). Al eliminar /last_data y usar directamente el identificador completo del sensor (http://localhost:8081/data/PE_ESP32_S3/PE_ESP32_S3.esp32_s3_01.CO2), el servidor respondió con un 200 OK, confirmando la correcta conectividad, ruta y autenticación. 
+En el siguiente paso ya deberiamos ver correctamente los datos que mandan los sensores para poder trabajar las notificaciones y las ordenes de seguridad.
