@@ -4,9 +4,9 @@
 
 | INTEGRANTE | TAREA                | POR HACER | EN CURSO | COMPLETADA | BLOQUEADA | VERIFICADA |
 | :--------- | :------------------- | :-------: | -------- | ---------- | --------- | ---------- |
-| SAÜL       | MONTAJE              |           |          | X          |           |            |
-| SEBASTIAN  | PROGRAMACIÓN ESP-32  |           |          |            | X         |            |
-| PERE       | PROGRAMACIÓN SENTILO |           |          | X          |           |            |
+| SEBASTIAN  | MONTAJE              |           |          | X          |           |            |
+|    SAÜL    | PROGRAMACIÓN ESP-32  |           |          |            | X         |            |
+|    PERE    | PROGRAMACIÓN SENTILO |           |          | X          |           |            |
 
 ## **INFORMES DE SEGUIMIENTO**
 
