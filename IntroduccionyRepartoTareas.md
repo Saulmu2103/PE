@@ -20,11 +20,11 @@ Sensor de CO₂
 
 
 
-- **Montaje: Saül**
+- **Montaje: Sebastian**
 
 Descripción: montaje físico de la placa y los sensores.
 
-- **Programación de ESP-32: Sebastian**
+- **Programación de ESP-32: Saül**
 
 Descripción: *firmware* en ESP32-S3 que lee sensores, gestiona umbrales y envía telemetría por *Wi‑Fi* a *Sentilo*.
 
