@@ -16,8 +16,6 @@ El proyecto se ha organizado en tres fases. En la primera se han trabajado en pa
 
 La placa y los sensores están montados. La tabla de seguimiento registra la tarea de montaje como completada.
 
-![Esquema de conexiones del prototipo](IMAGENES/img1.png)
-
 **Tarea B: desarrollo del firmware.** El firmware está desarrollado para ESP32-S3 con el framework Arduino y PlatformIO. Inicializa los sensores DHT22, AHT21 y ENS160, lee sus medidas y conserva el estado de disponibilidad de los sensores. El DHT22 se consulta cada dos segundos; el ciclo de lectura general se ejecuta aproximadamente cada segundo.
 
 El programa organiza la lectura de sensores, el servidor web, la supervisión de Wi-Fi y la salida serie en tareas separadas. Protege los datos compartidos mediante un mutex. También incorpora una interfaz web servida desde la placa y un endpoint `/api/data` que devuelve las medidas en JSON. La página muestra valores y gráficos de la sesión del navegador, y consulta la API local cada segundo.
