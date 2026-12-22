@@ -48,8 +48,6 @@ El montaje, el firmware y la configuración de Sentilo se han completado como ta
 
 Cuando se resuelva la conexión, se deberá comprobar que la placa obtiene una dirección IP, que el sistema recibe las lecturas y que los datos llegan al proveedor y a los sensores correspondientes de Sentilo. Después se podrán realizar pruebas simuladas de los valores y comprobar las respuestas preventivas previstas.
 
-![Esquema de integración de las fases](IMAGENES/img2.png)
-
 ## **CONCLUSIONES Y POSIBLES MEJORAS**
 
 Se ha completado el montaje del prototipo, el desarrollo del firmware de lectura y visualización local, y la configuración inicial de Sentilo. El firmware contempla sensores redundantes para temperatura y humedad (DHT22 y AHT21), además de un ENS160 para la estimación de eCO₂.
